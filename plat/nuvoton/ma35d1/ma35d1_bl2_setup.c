@@ -350,7 +350,11 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 #if FIP_DE_AES
 	if(ma35d1_fip_verify(bl_mem_params->image_info.image_base,bl_mem_params->image_info.image_size)!=0) {
 		ERROR("ECC authenticate fail.\n");
-		while(1);
+		#if MA35_ANTI_ROLLBACK_AB_BOOT
+			return -1;
+		#else
+			while(1);
+		#endif
 	}
 	ma35d1_fip_deaes(bl_mem_params->image_info.image_base,bl_mem_params->image_info.image_size);
 #endif
