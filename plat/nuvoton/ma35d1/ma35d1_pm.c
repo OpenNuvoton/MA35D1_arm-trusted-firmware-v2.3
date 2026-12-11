@@ -299,8 +299,11 @@ void ma35d1_deep_power_down_sw(void)
 	/* disable SDH1EN (-1)  */
 	mmio_write_32(CLK_SYSCLK0, mmio_read_32(CLK_SYSCLK0) & ~0x20000);
 
-	/* disable DBGCKEN, TRACKEN, WHCCKEN, PDMACKEN (-6.5) */
-	mmio_write_32(CLK_SYSCLK1, mmio_read_32(CLK_SYSCLK1) & ~0x187f);
+	/*
+	 * Keep WHC0/WHC1 clocks for boot after a watchdog reset.
+	 * Disable DBGCKEN, TRACKEN, HWSCKEN and PDMACKEN.
+	 */
+	mmio_write_32(CLK_SYSCLK1, mmio_read_32(CLK_SYSCLK1) & ~0x184f);
 
 	/* disable all GPxCKEN (-6.5) */
 	mmio_write_32(CLK_SYSCLK1, mmio_read_32(CLK_SYSCLK1) & ~0x3fef0000);
